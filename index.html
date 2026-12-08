@@ -16,7 +16,27 @@
 
   
   <style>
-    
+    .comunicado{
+    max-width:800px;
+    margin:30px auto;
+    padding:25px;
+    background:#fff8e1;
+    border-left:6px solid #f9a825;
+    border-radius:10px;
+    color:#333;
+    line-height:1.6;
+    font-family:Arial, sans-serif;
+}
+
+.comunicado h2{
+    text-align:center;
+    color:#b26a00;
+    margin-bottom:15px;
+}
+
+.comunicado p{
+    margin-bottom:12px;
+}
 
     
     .banner {
@@ -311,6 +331,51 @@
         opacity:1;
     }
 }
+
+    .contador-final{
+    text-align:center;
+    padding:25px;
+    margin-top:25px;
+}
+
+.contador-final h3{
+    color:#b26a00;
+    margin-bottom:20px;
+}
+
+.contador-grid{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.tiempo{
+    background:#222;
+    color:white;
+    padding:15px;
+    border-radius:12px;
+    min-width:90px;
+    box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+
+.tiempo span{
+    display:block;
+    font-size:32px;
+    font-weight:bold;
+    color:#ffd54f;
+}
+
+.tiempo small{
+    font-size:13px;
+    opacity:.9;
+}
+
+.texto-final{
+    margin-top:20px;
+    font-weight:bold;
+    color:#444;
+}
 </style>
 
 
@@ -365,6 +430,75 @@
     <h2>⚽ Recalculando estadísticas...</h2>
     <p>Actualizando clasificación y datos de jugadores.</p>
   </div>
+
+    <div class="comunicado">
+    <h2>⚠️ Comunicado Oficial</h2>
+
+    <p>
+        La clasificación general se encuentra actualmente en proceso de revisión y recalculación.
+    </p>
+
+    <p>
+        Durante la verificación de los registros históricos se detectaron inconsistencias en la
+        tabla publicada anteriormente, por lo que los resultados y posiciones mostrados hasta la fecha
+        no deben considerarse definitivos.
+    </p>
+
+    <p>
+        La revisión tiene como objetivo garantizar que todos los partidos disputados, victorias,
+        empates, derrotas y puntos obtenidos sean contabilizados correctamente para cada jugador.
+    </p>
+
+    <p>
+        Tras los primeros recálculos, todo indica que la clasificación real podría ser diferente a la
+        publicada anteriormente e incluso existir ya un posible campeón del torneo.
+    </p>
+
+    <p>
+        Sin embargo, para evitar cualquier tipo de objeción, duda o controversia, la organización ha
+        decidido esperar a la última fecha y concluir la auditoría completa de los registros antes de
+        proclamar oficialmente al campeón absoluto.
+    </p>
+
+    <p>
+        El objetivo es presentar una tabla final totalmente transparente, verificable y aceptada por
+        todos los participantes.
+    </p>
+
+    <p style="text-align:center;font-weight:bold;">
+
+
+      <div class="contador-final">
+    <h3>🏆 Cuenta regresiva para la última fecha</h3>
+
+    <div class="contador-grid">
+        <div class="tiempo">
+            <span id="dias">00</span>
+            <small>Días</small>
+        </div>
+
+        <div class="tiempo">
+            <span id="horas">00</span>
+            <small>Horas</small>
+        </div>
+
+        <div class="tiempo">
+            <span id="minutos">00</span>
+            <small>Minutos</small>
+        </div>
+
+        <div class="tiempo">
+            <span id="segundos">00</span>
+            <small>Segundos</small>
+        </div>
+    </div>
+
+    <p class="texto-final">
+        ⏳ Al finalizar la última fecha se publicará la clasificación definitiva y el campeón absoluto.
+    </p>
+</div>
+
+      
 
   <table id="tabla">
   <tr>
@@ -1148,6 +1282,35 @@
       }
     }
   }
+
+
+    const fechaFinal = new Date("2026-12-15 20:00:00");
+
+function actualizarContador(){
+    const ahora = new Date();
+    const diferencia = fechaFinal - ahora;
+
+    if(diferencia <= 0){
+        document.querySelector(".contador-final").innerHTML = `
+            <h2>🏆 ¡La espera terminó!</h2>
+            <p>Ya puede publicarse la clasificación oficial del torneo.</p>
+        `;
+        return;
+    }
+
+    const dias = Math.floor(diferencia / (1000*60*60*24));
+    const horas = Math.floor((diferencia % (1000*60*60*24)) / (1000*60*60));
+    const minutos = Math.floor((diferencia % (1000*60*60)) / (1000*60));
+    const segundos = Math.floor((diferencia % (1000*60)) / 1000);
+
+    document.getElementById('dias').textContent = dias;
+    document.getElementById('horas').textContent = horas;
+    document.getElementById('minutos').textContent = minutos;
+    document.getElementById('segundos').textContent = segundos;
+}
+
+actualizarContador();
+setInterval(actualizarContador,1000);
   </script>
 
 </body>
